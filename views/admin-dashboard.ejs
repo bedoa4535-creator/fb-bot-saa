@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>لوحة تحكم الأدمن</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <h1>لوحة تحكم الأدمن</h1>
+      <form method="POST" action="/admin/logout">
+        <button type="submit">تسجيل خروج</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>العملاء والصفحات المربوطة</h2>
+      <% if (pages.length === 0) { %>
+        <p>لسه مفيش عملاء اشتركوا.</p>
+      <% } else { %>
+      <table>
+        <thead>
+          <tr>
+            <th>اسم العميل</th>
+            <th>الإيميل</th>
+            <th>اسم الصفحة</th>
+            <th>الحالة</th>
+            <th>إجراء</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% pages.forEach(p => { %>
+            <tr>
+              <td><%= p.client_name || '—' %></td>
+              <td><%= p.client_email || '—' %></td>
+              <td><%= p.page_name %></td>
+              <td>
+                <span class="badge <%= p.status %>">
+                  <%= p.status === 'active' ? 'مفعّل' : 'موقوف' %>
+                </span>
+              </td>
+              <td>
+                <form class="inline" method="POST" action="/admin/pages/<%= p.id %>/toggle">
+                  <button type="submit" class="<%= p.status === 'active' ? 'btn danger' : 'btn' %>">
+                    <%= p.status === 'active' ? 'إيقاف' : 'تفعيل' %>
+                  </button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+      <% } %>
+    </div>
+  </div>
+</body>
+</html>
